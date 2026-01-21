@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daniel Villanueva - Conversational AI, RCS, WhatsApp & Product Management Expert">
+    <meta name="keywords" content="Conversational AI, RCS, WhatsApp, Product Management, Daniel Villanueva">
+    <title>Daniel Villanueva | Conversational AI & Product</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="#home" class="nav__logo">DV</a>
+            <ul class="nav__menu" id="nav-menu">
+                <li><a href="#about" class="nav__link">About</a></li>
+                <li><a href="#expertise" class="nav__link">Expertise</a></li>
+                <li><a href="#writing" class="nav__link">Writing</a></li>
+                <li><a href="#projects" class="nav__link">Projects</a></li>
+                <li><a href="#contact" class="nav__link">Contact</a></li>
+            </ul>
+            <div class="nav__actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                    <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container hero__content">
+                <div class="hero__text">
+                    <p class="hero__greeting">Hola, soy</p>
+                    <h1 class="hero__title">Daniel Villanueva</h1>
+                    <p class="hero__subtitle">
+                        Construyo <span class="highlight">experiencias conversacionales</span>
+                        que conectan marcas con personas. Product Manager especializado en
+                        <span class="highlight">Conversational AI</span>, RCS y WhatsApp.
+                    </p>
+                    <div class="hero__cta">
+                        <a href="#contact" class="btn btn--primary">Conversemos</a>
+                        <a href="#expertise" class="btn btn--outline">Ver expertise</a>
+                    </div>
+                </div>
+                <div class="hero__visual">
+                    <div class="hero__decoration"></div>
+                </div>
+            </div>
+            <div class="hero__scroll">
+                <span>Scroll</span>
+                <div class="hero__scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section about" id="about">
+            <div class="container">
+                <h2 class="section__title">About</h2>
+                <div class="about__content">
+                    <div class="about__image">
+                        <div class="about__image-placeholder">
+                            <!-- Placeholder for profile image -->
+                            <span>DV</span>
+                        </div>
+                    </div>
+                    <div class="about__text">
+                        <p class="about__intro">
+                            Soy un apasionado de la interseccion entre tecnologia y comunicacion humana.
+                        </p>
+                        <p>
+                            Con mas de 10 anos de experiencia en el ecosistema de mensajeria empresarial,
+                            he liderado el desarrollo e implementacion de soluciones conversacionales
+                            que transforman la manera en que las empresas se comunican con sus clientes.
+                        </p>
+                        <p>
+                            Mi enfoque combina vision estrategica de producto con un profundo entendimiento
+                            tecnico, permitiendome traducir necesidades de negocio en experiencias
+                            conversacionales que generan impacto real.
+                        </p>
+                        <div class="about__stats">
+                            <div class="stat">
+                                <span class="stat__number">10+</span>
+                                <span class="stat__label">Años de experiencia</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat__number">50+</span>
+                                <span class="stat__label">Proyectos liderados de gran escala</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat__number">1M+</span>
+                                <span class="stat__label">Mensajes procesados</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Expertise Section -->
+        <section class="section expertise" id="expertise">
+            <div class="container">
+                <h2 class="section__title">Expertise</h2>
+                <p class="section__subtitle">
+                    Areas donde puedo aportar valor a tu organizacion
+                </p>
+                <div class="expertise__grid">
+                    <article class="expertise__card">
+                        <div class="expertise__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="expertise__title">Conversational AI</h3>
+                        <p class="expertise__description">
+                            Diseno y desarrollo de experiencias conversacionales inteligentes.
+                            Chatbots, voicebots y asistentes virtuales que entienden contexto
+                            y generan valor real.
+                        </p>
+                        <ul class="expertise__tags">
+                            <li>NLU/NLP</li>
+                            <li>Dialog Design</li>
+                            <li>LLMs</li>
+                        </ul>
+                    </article>
+
+                    <article class="expertise__card">
+                        <div class="expertise__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <h3 class="expertise__title">RCS Business Messaging</h3>
+                        <p class="expertise__description">
+                            Implementacion de canales RCS para comunicacion empresarial enriquecida.
+                            Carruseles, botones, tarjetas y experiencias interactivas nativas.
+                        </p>
+                        <ul class="expertise__tags">
+                            <li>Rich Cards</li>
+                            <li>Verified Sender</li>
+                            <li>A2P Messaging</li>
+                        </ul>
+                    </article>
+
+                    <article class="expertise__card">
+                        <div class="expertise__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path>
+                            </svg>
+                        </div>
+                        <h3 class="expertise__title">WhatsApp Business</h3>
+                        <p class="expertise__description">
+                            Estrategia e implementacion de WhatsApp Business API.
+                            Automatizacion, integraciones y optimizacion de flujos conversacionales.
+                        </p>
+                        <ul class="expertise__tags">
+                            <li>Business API</li>
+                            <li>Templates</li>
+                            <li>Flows</li>
+                        </ul>
+                    </article>
+
+                    <article class="expertise__card">
+                        <div class="expertise__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="expertise__title">Product Management</h3>
+                        <p class="expertise__description">
+                            Liderazgo de producto con enfoque en resultados.
+                            Discovery, delivery y go-to-market de productos digitales
+                            en el espacio de comunicaciones.
+                        </p>
+                        <ul class="expertise__tags">
+                            <li>Strategy</li>
+                            <li>Roadmapping</li>
+                            <li>Metrics</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Writing Section -->
+        <section class="section writing" id="writing">
+            <div class="container">
+                <h2 class="section__title">Writing</h2>
+                <p class="section__subtitle">
+                    Reflexiones sobre producto, tecnologia y comunicacion
+                </p>
+                <div class="writing__featured">
+                    <div class="writing__posts" id="substack-posts">
+                        <!-- Posts loaded dynamically from Substack RSS -->
+                    </div>
+                </div>
+                <div class="writing__cta">
+                    <a href="https://danielvmv.substack.com" class="btn btn--outline" target="_blank" rel="noopener">
+                        Ver todos los articulos en Substack
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn__icon">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="section projects" id="projects">
+            <div class="container">
+                <h2 class="section__title">Projects</h2>
+                <p class="section__subtitle">
+                    Proyectos de alto impacto donde he liderado transformaciones estrategicas
+                </p>
+                <div class="projects__grid">
+                    <article class="project-card">
+                        <div class="project-card__header">
+                            <span class="project-card__type">Data & Strategy</span>
+                        </div>
+                        <h3 class="project-card__title">Divestiture Citi-Banamex</h3>
+                        <p class="project-card__description">
+                            Liderazgo en la separacion de reporteria estrategica y regulatoria
+                            como parte de la division de uno de los bancos mas grandes de Latinoamerica.
+                            Coordinacion de equipos multidisciplinarios para garantizar continuidad
+                            operativa y cumplimiento normativo durante la transicion.
+                        </p>
+                        <ul class="project-card__tech">
+                            <li>Data Analytics</li>
+                            <li>Regulatory Reporting</li>
+                            <li>Program Management</li>
+                        </ul>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-card__header">
+                            <span class="project-card__type">Financial Services</span>
+                        </div>
+                        <h3 class="project-card__title">Banca Global</h3>
+                        <p class="project-card__description">
+                            Direccion de iniciativas de transformacion digital en instituciones
+                            financieras de primer nivel: American Express, Santander y Grupo Monex.
+                            Implementacion de soluciones que optimizan la experiencia del cliente
+                            y la eficiencia operativa en entornos altamente regulados.
+                        </p>
+                        <ul class="project-card__tech">
+                            <li>Digital Transformation</li>
+                            <li>Customer Experience</li>
+                            <li>Enterprise Solutions</li>
+                        </ul>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-card__header">
+                            <span class="project-card__type">Conversational AI</span>
+                        </div>
+                        <h3 class="project-card__title">Sinch Latam</h3>
+                        <p class="project-card__description">
+                            Como parte del equipo de Solutions, liderazgo en la implementacion
+                            de plataformas conversacionales para clientes enterprise en toda
+                            Latinoamerica. Diseno de arquitecturas RCS, WhatsApp Business y
+                            soluciones omnicanal que procesan millones de interacciones.
+                        </p>
+                        <ul class="project-card__tech">
+                            <li>RCS</li>
+                            <li>WhatsApp Business API</li>
+                            <li>CPaaS</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section contact" id="contact">
+            <div class="container">
+                <h2 class="section__title">Contact</h2>
+                <p class="section__subtitle">
+                    Tienes un proyecto en mente? Conversemos.
+                </p>
+                <div class="contact__content">
+                    <form class="contact__form" id="contact-form">
+                        <div class="form__group">
+                            <label for="name" class="form__label">Nombre</label>
+                            <input type="text" id="name" name="name" class="form__input" required>
+                        </div>
+                        <div class="form__group">
+                            <label for="email" class="form__label">Email</label>
+                            <input type="email" id="email" name="email" class="form__input" required>
+                        </div>
+                        <div class="form__group">
+                            <label for="message" class="form__label">Mensaje</label>
+                            <textarea id="message" name="message" class="form__textarea" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full">
+                            Enviar mensaje
+                        </button>
+                    </form>
+                    <div class="contact__info">
+                        <div class="contact__item">
+                            <h4>Email</h4>
+                            <a href="mailto:dny.vmv@gmail.com">dny.vmv@gmail.com</a>
+                        </div>
+                        <div class="contact__item">
+                            <h4>LinkedIn</h4>
+                            <a href="https://linkedin.com/in/danielvmv" target="_blank" rel="noopener">
+                                /in/danielvmv
+                            </a>
+                        </div>
+                        <div class="contact__item">
+                            <h4>Instagram</h4>
+                            <a href="https://instagram.com/danielvmv" target="_blank" rel="noopener">
+                                @danielvmv
+                            </a>
+                        </div>
+                        <div class="contact__item">
+                            <h4>Substack</h4>
+                            <a href="https://danielvmv.substack.com" target="_blank" rel="noopener">
+                                danielvmv.substack.com
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer__content">
+            <p>&copy; 2025 Daniel Villanueva. Todos los derechos reservados.</p>
+            <div class="footer__social">
+                <a href="https://linkedin.com/in/danielvmv" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                </a>
+                <a href="https://instagram.com/danielvmv" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+                <a href="https://danielvmv.substack.com" target="_blank" rel="noopener" aria-label="Substack">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24l9.54-5.592L22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

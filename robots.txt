@@ -1,0 +1,7 @@
+# robots.txt for danielvillanueva.com
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://danielvmv.github.io/personal-website/sitemap.xml

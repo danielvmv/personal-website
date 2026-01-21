@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Review - Personal Website | Daniel Villanueva</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        @media print {
+            body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+            .page-break { page-break-before: always; }
+            .no-print { display: none; }
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #fff;
+        }
+
+        .header {
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #2563eb;
+            margin-bottom: 5px;
+        }
+
+        .header .subtitle {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .meta {
+            display: flex;
+            gap: 30px;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #888;
+        }
+
+        h2 {
+            font-size: 20px;
+            color: #1a1a1a;
+            margin: 30px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e5e5e5;
+        }
+
+        h3 {
+            font-size: 16px;
+            color: #2563eb;
+            margin: 20px 0 10px;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, #2563eb10, #7c3aed10);
+            border-left: 4px solid #2563eb;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .summary-box h3 {
+            margin-top: 0;
+            color: #2563eb;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .score-card {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+
+        .score-card .score {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .score-card .label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .finding {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .finding-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .severity {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .severity.critical { background: #fee2e2; color: #dc2626; }
+        .severity.high { background: #fef3c7; color: #d97706; }
+        .severity.medium { background: #e0f2fe; color: #0284c7; }
+        .severity.low { background: #f0fdf4; color: #16a34a; }
+        .severity.info { background: #f3f4f6; color: #6b7280; }
+
+        .finding-title {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .finding-location {
+            font-size: 12px;
+            color: #888;
+            font-family: monospace;
+        }
+
+        .finding p {
+            font-size: 14px;
+            color: #444;
+        }
+
+        code {
+            background: #e5e5e5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+        }
+
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 13px;
+            margin: 10px 0;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 8px 0;
+            padding-left: 28px;
+            position: relative;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .checklist li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+        }
+
+        .checklist li.pass::before {
+            background: #16a34a;
+            content: '✓';
+            color: white;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .checklist li.fail::before {
+            background: #dc2626;
+            content: '✗';
+            color: white;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .checklist li.warn::before {
+            background: #d97706;
+            content: '!';
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e5e5e5;
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .print-btn:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn no-print" onclick="window.print()">Guardar como PDF</button>
+
+    <div class="header">
+        <h1>Code Review Report</h1>
+        <p class="subtitle">Personal Website - Daniel Villanueva</p>
+        <div class="meta">
+            <span><strong>Fecha:</strong> Enero 2026</span>
+            <span><strong>Revisor:</strong> Tech Lead Review</span>
+            <span><strong>Version:</strong> 1.0.0</span>
+        </div>
+    </div>
+
+    <div class="summary-box">
+        <h3>Resumen Ejecutivo</h3>
+        <p>
+            El proyecto presenta una arquitectura limpia y bien organizada utilizando HTML5 semantico,
+            CSS moderno con custom properties, y JavaScript vanilla con patrones de modulos.
+            La calidad general del codigo es <strong>buena</strong>, con areas de mejora principalmente
+            en seguridad del formulario, SEO avanzado y optimizacion de assets.
+        </p>
+    </div>
+
+    <div class="score-grid">
+        <div class="score-card">
+            <div class="score">8.5</div>
+            <div class="label">Estructura</div>
+        </div>
+        <div class="score-card">
+            <div class="score">8.0</div>
+            <div class="label">Codigo</div>
+        </div>
+        <div class="score-card">
+            <div class="score">7.5</div>
+            <div class="label">Seguridad</div>
+        </div>
+        <div class="score-card">
+            <div class="score">8.0</div>
+            <div class="label">Performance</div>
+        </div>
+    </div>
+
+    <h2>1. Analisis de Estructura del Proyecto</h2>
+
+    <h3>1.1 Organizacion de Archivos</h3>
+    <ul class="checklist">
+        <li class="pass">Estructura de carpetas clara y logica (css/, js/, images/)</li>
+        <li class="pass">Separacion adecuada de concerns (HTML, CSS, JS)</li>
+        <li class="pass">README.md presente con documentacion</li>
+        <li class="warn">Falta archivo .gitignore</li>
+        <li class="warn">Falta configuracion de linting (ESLint, Stylelint)</li>
+    </ul>
+
+    <h3>1.2 Nomenclatura</h3>
+    <ul class="checklist">
+        <li class="pass">Metodologia BEM aplicada correctamente en CSS</li>
+        <li class="pass">Nombres de variables CSS descriptivos y consistentes</li>
+        <li class="pass">Funciones y modulos JS con nombres claros</li>
+    </ul>
+
+    <h2>2. Hallazgos HTML (index.html)</h2>
+
+    <div class="finding">
+        <div class="finding-header">
+            <span class="severity medium">Medium</span>
+            <span class="finding-title">Faltan meta tags Open Graph</span>
+        </div>
+        <span class="finding-location">index.html:3-12</span>
+        <p>No hay meta tags para compartir en redes sociales (og:title, og:description, og:image, twitter:card).</p>
+        <pre>&lt;!-- Agregar despues de las meta tags existentes --&gt;
+&lt;meta property="og:title" content="Daniel Villanueva | Conversational AI"&gt;
+&lt;meta property="og:description" content="Product Manager especializado en Conversational AI"&gt;
+&lt;meta property="og:image" content="https://tudominio.com/og-image.jpg"&gt;
+&lt;meta name="twitter:card" content="summary_large_image"&gt;</pre>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header">
+            <span class="severity low">Low</span>
+            <span class="finding-title">Falta favicon</span>
+        </div>
+        <span class="finding-location">index.html:&lt;head&gt;</span>
+        <p>No hay favicon definido. Esto afecta el branding y la experiencia de usuario en pestañas del navegador.</p>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header">
+            <span class="severity info">Info</span>
+            <span class="finding-title">Caracteres especiales sin acentos</span>
+        </div>
+        <span class="finding-location">index.html:92-102</span>
+        <p>Varios textos usan "anos" en lugar de "años", "tecnologia" en lugar de "tecnología". Considerar corregir para mejor legibilidad.</p>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header">
+            <span class="severity low">Low</span>
+            <span class="finding-title">Imagen de perfil ausente</span>
+        </div>
+        <span class="finding-location">index.html:84-88</span>
+        <p>Se usa un placeholder para la imagen de perfil. Reemplazar con una imagen real mejorara la credibilidad y profesionalismo.</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2>3. Hallazgos CSS (styles.css)</h2>
+
+    <div class="finding">
+        <div class="finding-header">
+            <span class="severity info">Info</span>
+            <span class="finding-title">Excelente uso de CSS Custom Properties</span>
+        </div>
+        <span class="finding-location">styles.css:1-68</span>
+        <p>El sistema de design tokens es robusto con variables para colores, tipografia, espaciado y transiciones. Facilita la mantenibilidad y el theming.</p>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header">
+            <span class="severity low">Low</span>
+            <span class="finding-title">Color hardcodeado en project-card__type</span>
+        </div>
+        <span class="finding-location">styles.css:834</span>
+        <p>El background usa <code>rgba(37, 99, 235, 0.1)</code> directamente en lugar de una variable CSS. Inconsistente con el resto del codigo.</p>
+        <pre>/* Actual */
+background: rgba(37, 99, 235, 0.1);
+
+/* Recomendado */
+background: color-mix(in srgb, var(--color-primary) 10%, transparent);</pre>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header">
+            <span class="severity medium">Medium</span>
+            <span class="finding-title">Falta soporte para navegadores antiguos</span>
+        </div>
+        <span class="finding-location">styles.css (general)</span>
+        <p>Se usan propiedades modernas como <code>backdrop-filter</code>, <code>clamp()</code>, y <code>aspect-ratio</code> sin fallbacks. Considerar agregar autoprefixer o fallbacks manuales para Safari &lt;14 e IE11 (si es requerido).</p>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header">
+            <span class="severity info">Info</span>
+            <span class="finding-title">Responsive design bien implementado</span>
+        </div>
+        <span class="finding-location">styles.css (multiple)</span>
+        <p>Uso consistente de media queries y unidades fluidas (clamp, vw). La estrategia mobile-first esta correctamente aplicada.</p>
+    </div>
+
+    <h2>4. Hallazgos JavaScript (main.js)</h2>
+
+    <div class="finding">
+        <div class="finding-header">
+            <span class="severity high">High</span>
+            <span class="finding-title">Formulario de contacto sin backend real</span>
+        </div>
+        <span class="finding-location">main.js:208-231</span>
+        <p>El formulario simula el envio pero no tiene integracion real. Los datos del usuario se pierden. Esto puede frustrar a visitantes que intenten contactarte.</p>
+        <pre>// Integrar con servicio como:
+// - Formspree (formspree.io)
+// - EmailJS (emailjs.com)
+// - Netlify Forms
+// - Backend propio</pre>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header">
+            <span class="severity medium">Medium</span>
+            <span class="finding-title">Dependencia de proxy CORS externo</span>
+        </div>
+        <span class="finding-location">main.js:319</span>
+        <p>El feed de Substack usa <code>api.allorigins.win</code> como proxy CORS. Este servicio gratuito puede tener downtime o rate limits. Considerar alternativas:</p>
+        <ul>
+            <li>Implementar tu propio proxy serverless (Cloudflare Workers, Vercel Edge)</li>
+            <li>Cache de posts en build time (si usas SSG)</li>
+            <li>Fallback a contenido estatico si el proxy falla</li>
+        </ul>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header">
+            <span class="severity low">Low</span>
+            <span class="finding-title">Potencial XSS en renderPosts</span>
+        </div>
+        <span class="finding-location">main.js:419-433</span>
+        <p>Aunque se usa <code>escapeHtml()</code> para titulo y excerpt, el link del post se inserta directamente. Si el RSS contiene URLs maliciosas, podria ser un vector de ataque.</p>
+        <pre>// Actual
+&lt;a href="${post.link}"
+
+// Recomendado: validar que sea URL de substack
+const isValidUrl = post.link.startsWith('https://danielvmv.substack.com');
+const safeLink = isValidUrl ? post.link : '#';</pre>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header">
+            <span class="severity info">Info</span>
+            <span class="finding-title">Buen uso de patrones modulares</span>
+        </div>
+        <span class="finding-location">main.js (general)</span>
+        <p>El codigo esta organizado en objetos/modulos logicos (ThemeManager, MobileNav, SubstackFeed, etc.) con IIFE para evitar contaminar el scope global. Excelente practica.</p>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header">
+            <span class="severity info">Info</span>
+            <span class="finding-title">Easter eggs bien implementados</span>
+        </div>
+        <span class="finding-location">main.js:512-563</span>
+        <p>Los easter eggs usan <code>Object.defineProperty</code> con getters, lo que permite ejecutarlos sin parentesis. Creativo y funcional, aunque queda fuera del IIFE (scope global).</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2>5. Seguridad</h2>
+
+    <table>
+        <tr>
+            <th>Aspecto</th>
+            <th>Estado</th>
+            <th>Notas</th>
+        </tr>
+        <tr>
+            <td>XSS Prevention</td>
+            <td><span class="severity low">Parcial</span></td>
+            <td>escapeHtml() implementado, pero URLs no validadas</td>
+        </tr>
+        <tr>
+            <td>CSRF Protection</td>
+            <td><span class="severity info">N/A</span></td>
+            <td>Formulario sin backend, no aplica actualmente</td>
+        </tr>
+        <tr>
+            <td>Content Security Policy</td>
+            <td><span class="severity medium">Falta</span></td>
+            <td>No hay CSP headers definidos</td>
+        </tr>
+        <tr>
+            <td>External Links</td>
+            <td><span class="severity low">OK</span></td>
+            <td>Usan rel="noopener" correctamente</td>
+        </tr>
+        <tr>
+            <td>HTTPS</td>
+            <td><span class="severity info">Pendiente</span></td>
+            <td>Depende del hosting (GitHub Pages, Netlify proveen HTTPS)</td>
+        </tr>
+    </table>
+
+    <h2>6. Performance</h2>
+
+    <table>
+        <tr>
+            <th>Aspecto</th>
+            <th>Estado</th>
+            <th>Recomendacion</th>
+        </tr>
+        <tr>
+            <td>Font Loading</td>
+            <td><span class="severity low">Bueno</span></td>
+            <td>Usa preconnect. Considerar font-display: swap</td>
+        </tr>
+        <tr>
+            <td>CSS Size</td>
+            <td><span class="severity info">OK</span></td>
+            <td>~25KB sin minificar. Minificar para produccion</td>
+        </tr>
+        <tr>
+            <td>JS Size</td>
+            <td><span class="severity info">OK</span></td>
+            <td>~14KB sin minificar. Minificar para produccion</td>
+        </tr>
+        <tr>
+            <td>Images</td>
+            <td><span class="severity medium">Pendiente</span></td>
+            <td>No hay imagenes optimizadas. Usar WebP/AVIF</td>
+        </tr>
+        <tr>
+            <td>Lazy Loading</td>
+            <td><span class="severity low">Parcial</span></td>
+            <td>IntersectionObserver para animaciones, pero no para contenido</td>
+        </tr>
+        <tr>
+            <td>Critical CSS</td>
+            <td><span class="severity medium">Falta</span></td>
+            <td>Todo el CSS se carga bloqueante. Considerar inline critical</td>
+        </tr>
+    </table>
+
+    <h2>7. Accesibilidad (A11y)</h2>
+
+    <ul class="checklist">
+        <li class="pass">HTML semantico con landmarks (header, main, footer, section)</li>
+        <li class="pass">aria-label en botones de iconos</li>
+        <li class="pass">Soporte para prefers-reduced-motion</li>
+        <li class="pass">Labels asociados a inputs del formulario</li>
+        <li class="warn">Contraste de colores no verificado formalmente</li>
+        <li class="warn">Falta skip-to-content link</li>
+        <li class="fail">Focus states no visibles en algunos elementos interactivos</li>
+    </ul>
+
+    <h2>8. SEO</h2>
+
+    <ul class="checklist">
+        <li class="pass">Title tag descriptivo y unico</li>
+        <li class="pass">Meta description presente</li>
+        <li class="pass">Estructura de headings correcta (h1 > h2 > h3)</li>
+        <li class="pass">URLs semanticas (anchors con IDs)</li>
+        <li class="fail">Falta sitemap.xml</li>
+        <li class="fail">Falta robots.txt</li>
+        <li class="fail">Falta schema.org markup (JSON-LD)</li>
+        <li class="warn">Falta canonical URL</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <h2>9. Resumen de Recomendaciones</h2>
+
+    <h3>Prioridad Alta</h3>
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Recomendacion</th>
+            <th>Impacto</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Implementar backend real para formulario de contacto</td>
+            <td>Funcionalidad critica</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Agregar meta tags Open Graph y Twitter Cards</td>
+            <td>Compartibilidad en redes</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Validar URLs del RSS feed antes de renderizar</td>
+            <td>Seguridad</td>
+        </tr>
+    </table>
+
+    <h3>Prioridad Media</h3>
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Recomendacion</th>
+            <th>Impacto</th>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Agregar favicon y apple-touch-icon</td>
+            <td>Branding</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>Implementar proxy CORS propio para Substack</td>
+            <td>Reliability</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>Agregar sitemap.xml y robots.txt</td>
+            <td>SEO</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>Minificar CSS y JS para produccion</td>
+            <td>Performance</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>Agregar imagen de perfil real</td>
+            <td>Credibilidad</td>
+        </tr>
+    </table>
+
+    <h3>Prioridad Baja</h3>
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Recomendacion</th>
+            <th>Impacto</th>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>Corregir acentos en textos (anos → años)</td>
+            <td>Legibilidad</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>Agregar skip-to-content link</td>
+            <td>Accesibilidad</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td>Agregar .gitignore y configuracion de linting</td>
+            <td>DX</td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td>Implementar schema.org JSON-LD</td>
+            <td>SEO avanzado</td>
+        </tr>
+        <tr>
+            <td>13</td>
+            <td>Mejorar focus states para navegacion por teclado</td>
+            <td>Accesibilidad</td>
+        </tr>
+    </table>
+
+    <h2>10. Conclusion</h2>
+
+    <div class="summary-box">
+        <p>
+            El proyecto demuestra <strong>buenas practicas de desarrollo frontend</strong> con codigo limpio,
+            bien organizado y mantenible. La arquitectura sin frameworks es apropiada para un sitio personal
+            de este alcance.
+        </p>
+        <p style="margin-top: 10px;">
+            Las areas principales de mejora son: <strong>(1)</strong> funcionalidad del formulario de contacto,
+            <strong>(2)</strong> optimizacion SEO con meta tags sociales, y <strong>(3)</strong> preparacion
+            para produccion con minificacion y assets optimizados.
+        </p>
+        <p style="margin-top: 10px;">
+            <strong>Calificacion General: 8.0/10</strong> - Listo para deployment con mejoras menores recomendadas.
+        </p>
+    </div>
+
+    <div class="footer">
+        <p>Code Review generado el 21 de Enero de 2026</p>
+        <p>Personal Website Project - Daniel Villanueva</p>
+    </div>
+
+</body>
+</html>
